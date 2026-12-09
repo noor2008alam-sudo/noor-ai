@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOOR AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#212121;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:18px;
+ background:#171717;
+ font-size:22px;
+ font-weight:bold;
+ border-bottom:1px solid #333;
+}
+main{
+ max-width:750px;
+ margin:auto;
+ padding:20px;
+ padding-bottom:110px;
+}
+.welcome{
+ text-align:center;
+ margin-top:100px;
+}
+.welcome h1{font-size:32px}
+.welcome p{color:#aaa}
+#messages{margin-top:30px}
+.message{
+ padding:15px;
+ margin:12px 0;
+ border-radius:15px;
+ line-height:1.5;
+}
+.user{background:#343541;margin-left:35px}
+.bot{background:#2b2b2b;margin-right:35px}
+.bottom{
+ position:fixed;
+ bottom:0;
+ width:100%;
+ background:#212121;
+ padding:15px;
+}
+.inputbox{
+ max-width:750px;
+ margin:auto;
+ display:flex;
+ background:#303030;
+ border-radius:25px;
+ padding:8px;
+}
+input{
+ flex:1;
+ background:transparent;
+ border:0;
+ outline:none;
+ color:white;
+ padding:12px;
+ font-size:16px;
+ min-width:0;
+}
+button{
+ background:#fff;
+ color:#111;
+ border:0;
+ border-radius:50%;
+ width:42px;
+ height:42px;
+ font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>✦ NOOR AI</header>
+
+<main>
+<div class="welcome" id="welcome">
+<h1>नमस्ते! 👋</h1>
+<h2>मैं NOOR AI हूँ</h2>
+<p>आज मैं आपकी क्या मदद कर सकता हूँ?</p>
+</div>
+<div id="messages"></div>
+</main>
+
+<div class="bottom">
+<div class="inputbox">
+<input id="question" placeholder="NOOR AI से कुछ पूछें...">
+<button onclick="send()">➤</button>
+</div>
+</div>
+
+<script>
+function send(){
+ let input=document.getElementById("question");
+ let value=input.value.trim();
+ if(!value)return;
+
+ document.getElementById("welcome").style.display="none";
+
+ let box=document.getElementById("messages");
+
+ let user=document.createElement("div");
+ user.className="message user";
+ user.textContent=value;
+ box.appendChild(user);
+
+ let bot=document.createElement("div");
+ bot.className="message bot";
+ bot.textContent="आपका संदेश मिल गया! असली AI कनेक्शन अभी जोड़ना बाकी है।";
+ box.appendChild(bot);
+
+ input.value="";
+ window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+
+</body>
+</html>
