@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>NOOR AI</title>
+<style>
+:root{--bg:#080d18;--panel:#101827;--panel2:#152033;--line:#26344a;--text:#edf3ff;--muted:#9aa9bf;--accent:#6ea8ff;--accent2:#8c78ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1d3152 0,#080d18 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{max-width:920px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px;border-bottom:1px solid #26344a}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#6ea8ff,#8c78ff);display:grid;place-items:center;font-weight:900;font-size:19px;color:white;box-shadow:0 8px 28px #6ea8ff33}
+h1{font-size:19px;margin:0;letter-spacing:.5px}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.badge{font-size:11px;color:#b9caff;border:1px solid #3b5276;background:#16243a;padding:6px 9px;border-radius:20px}
+main{flex:1;display:flex;flex-direction:column;padding:28px 0 18px}
+.welcome{text-align:center;margin:36px auto 24px;max-width:580px}.welcome .orb{width:68px;height:68px;margin:0 auto 16px;border-radius:22px;background:linear-gradient(135deg,#6ea8ff,#8c78ff);display:grid;place-items:center;font-size:28px;box-shadow:0 12px 38px #6ea8ff30}
+.welcome h2{font-size:27px;margin:0 0 8px}.welcome p{color:var(--muted);line-height:1.6;margin:0}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px;width:100%;margin:22px auto}
+.suggestion{background:#101a2a;border:1px solid var(--line);color:#dce7fa;text-align:left;padding:14px;border-radius:14px;cursor:pointer;font:inherit}.suggestion:hover{border-color:#648bd0;background:#14233a}
+#chat{width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.msg{display:flex;gap:10px;align-items:flex-start;max-width:92%}.msg.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:#203653;display:grid;place-items:center;font-size:13px}.msg.user .avatar{background:#51469b}
+.bubble{padding:12px 15px;border:1px solid var(--line);border-radius:4px 16px 16px 16px;background:#101a2a;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user .bubble{background:#20294b;border-radius:16px 4px 16px 16px}
+.composer-wrap{position:sticky;bottom:0;padding:12px 0 5px;background:linear-gradient(transparent,#080d18 20%)}
+.composer{max-width:760px;margin:auto;background:#111c2c;border:1px solid #34445d;border-radius:18px;padding:9px;box-shadow:0 12px 38px #0005}
+textarea{width:100%;resize:none;min-height:48px;max-height:140px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:9px 10px}
+.controls{display:flex;align-items:center;gap:8px;padding:2px 3px 1px}.hint{font-size:11px;color:var(--muted);margin-right:auto}
+button{border:0;cursor:pointer;font:inherit}.tool{background:#202d42;color:#d7e4f8;border:1px solid #34445d;border-radius:11px;padding:9px 11px}.tool:hover{background:#2b3c57}.send{background:linear-gradient(135deg,#6ea8ff,#8c78ff);color:white;border-radius:12px;padding:10px 17px;font-weight:700}.send:disabled{opacity:.5}
+footer{text-align:center;color:#7f8da3;font-size:11px;padding:12px 0 2px;line-height:1.5}
+@media(max-width:520px){.app{padding:12px}.welcome{margin-top:28px}.welcome h2{font-size:23px}.suggestions{grid-template-columns:1fr}.badge{font-size:10px}.msg{max-width:100%}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">N</div><div><h1>NOOR AI</h1><div class="sub">Your helpful AI assistant</div></div></div>
+ <div class="badge">DEMO VERSION</div>
+</header>
+<main>
+ <section class="welcome" id="welcome">
+  <div class="orb">✦</div>
+  <h2>नमस्ते! मैं NOOR AI हूँ</h2>
+  <p>बताइए, आज मैं आपकी किस तरह मदद कर सकता हूँ?</p>
+ </section>
+ <div class="suggestions" id="suggestions">
+  <button class="suggestion" data-prompt="मुझे पढ़ाई का टाइमटेबल बनाने में मदद करो।">📚 पढ़ाई का टाइमटेबल बनाओ</button>
+  <button class="suggestion" data-prompt="मुझे YouTube वीडियो के लिए कुछ अच्छे विषय बताओ।">🎬 YouTube के लिए आइडिया दो</button>
+  <button class="suggestion" data-prompt="आर्टिफिशियल इंटेलिजेंस आसान भाषा में समझाओ।">💡 AI आसान भाषा में समझाओ</button>
+  <button class="suggestion" data-prompt="मुझे एक छोटा सा हिंदी लेख लिखकर दो।">✍️ हिंदी में लेख लिखो</button>
+ </div>
+ <div id="chat" aria-live="polite"></div>
+</main>
+<div class="composer-wrap">
+ <div class="composer">
+  <textarea id="input" rows="1" placeholder="यहाँ अपना सवाल लिखें..."></textarea>
+  <div class="controls">
+   <button class="tool" id="mic" title="बोलकर लिखें">🎙️</button>
+   <button class="tool" id="speak" title="आखिरी जवाब सुनें">🔊</button>
+   <span class="hint">Enter दबाएँ • नई लाइन के लिए Shift + Enter</span>
+   <button class="send" id="send">भेजें ↑</button>
+  </div>
+ </div>
+</div>
+<footer>यह शुरुआती डेमो है — अभी असली AI सर्वर से कनेक्ट नहीं है।<br>माइक और आवाज़ की सुविधा आपके ब्राउज़र पर निर्भर करती है।</footer>
+</div>
+<script>
+const input=document.getElementById('input'),chat=document.getElementById('chat'),welcome=document.getElementById('welcome'),suggestions=document.getElementById('suggestions');
+let lastReply='';
+function addMessage(text,who){const row=document.createElement('div');row.className='msg '+who;const av=document.createElement('div');av.className='avatar';av.textContent=who==='user'?'आप':'N';const b=document.createElement('div');b.className='bubble';b.textContent=text;row.append(av,b);chat.append(row);row.scrollIntoView({behavior:'smooth',block:'nearest'});return b}
+function demoReply(q){return 'आपका सवाल मिल गया:\n“'+q+'”\n\nयह NOOR AI का शुरुआती डेमो है। अभी इसमें असली AI कनेक्शन नहीं जुड़ा है, इसलिए यह इंटरनेट से जवाब नहीं खोज सकता। अगले चरण में सुरक्षित AI सर्वर जोड़ने के बाद यह आपके सवालों के वास्तविक जवाब दे सकेगा।'}
+function send(){const q=input.value.trim();if(!q)return;welcome.style.display='none';suggestions.style.display='none';addMessage(q,'user');input.value='';input.style.height='48px';const b=addMessage('जवाब तैयार हो रहा है…','bot');setTimeout(()=>{lastReply=demoReply(q);b.textContent=lastReply;},350)}
+document.getElementById('send').addEventListener('click',send);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+input.addEventListener('input',()=>{input.style.height='48px';input.style.height=Math.min(input.scrollHeight,140)+'px'});
+document.querySelectorAll('.suggestion').forEach(x=>x.addEventListener('click',()=>{input.value=x.dataset.prompt;send()}));
+document.getElementById('speak').addEventListener('click',()=>{if(!lastReply){alert('पहले कोई सवाल भेजें।');return}if(!('speechSynthesis'in window)){alert('आपका ब्राउज़र आवाज़ चलाने की सुविधा नहीं देता।');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang='hi-IN';speechSynthesis.speak(u)});
+document.getElementById('mic').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('इस ब्राउज़र में वॉइस टाइपिंग उपलब्ध नहीं है। कीबोर्ड का माइक इस्तेमाल करें।');return}const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;input.dispatchEvent(new Event('input'))};r.onerror=()=>alert('आवाज़ समझ नहीं आई। दोबारा कोशिश करें।');r.start()});
+</script>
+</body>
+</html>
